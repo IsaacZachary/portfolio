@@ -503,6 +503,17 @@ footer .visits{display:inline;font-size:inherit;margin:0}footer .visits[hidden]{
 .scard-rumi{background:linear-gradient(135deg,var(--teal-soft),var(--amber-soft))}
 .snote{margin-top:26px;font-size:13px;color:var(--dim);font-family:var(--mono);line-height:1.6}
 @media (max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.ssearch{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin:8px 0 14px;box-shadow:var(--sh-1,none)}
+.ssearch svg{width:18px;height:18px;flex:none;color:var(--dim)}
+.ssearch input{flex:1;border:0;outline:0;background:transparent;padding:14px 0;font-size:16px;color:var(--text);box-shadow:none;margin:0}
+.ssearch span{font-size:12px;color:var(--dim);white-space:nowrap}
+.smore{display:flex;justify-content:center;margin-top:20px}
+.bmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bmap h4{grid-column:1/-1;font-family:var(--mono);font-size:12.5px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 2px}
+.bmap button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:.2s;display:block;width:100%}
+.bmap button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.bmap button b{display:block;font-size:14.5px;color:var(--text)}.bmap button small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.bmap button i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--amber);float:right}
 /* instant-feel loading */
 .tile,.dthumb,.pc .shot,.reel,.strip figure,.feat-img,.ph-card,.slides{background-image:linear-gradient(100deg,transparent 30%,rgba(148,163,184,.14) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -1014,7 +1025,7 @@ footer a:hover{color:var(--teal)}
     <div class="rsun" aria-hidden="true"><div class="core">☀</div><small class="mono">Tabriz → Konya · 1244</small></div>
   </div></div>
 
-  <div class="sec" id="rStories"><div class="sec-head rv"><div><span class="eyebrow">./masnavi --stories</span><h2>Stories from the Masnavi</h2><p class="sub" style="margin-top:8px">Retold in my own words, with the wisdom I take from each one and why it stays with me.</p></div></div>
+  <div class="sec" id="rStories"><div class="sec-head rv"><div><span class="eyebrow">./masnavi --stories</span><h2>Stories from the Masnavi</h2><p class="sub" style="margin-top:8px">Twenty-five tales from all six books, retold in plain English with the wisdom each one carries.</p></div></div>
     <div class="rstories" id="rStoryList"></div></div>
 
   <div class="sec"><div class="sec-head rv"><div><span class="eyebrow">grep -r wisdom ~/rumi</span><h2>Eight lessons I keep</h2></div></div>
@@ -1027,10 +1038,13 @@ footer a:hover{color:var(--teal)}
 <!-- ============ STORIES ============ -->
 <section class="view" id="v-stories" data-title="Stories & Wisdom" hidden>
   <div class="ph"><span class="eyebrow">ls ~/library</span><h1>Stories & <span class="grad">wisdom</span></h1>
-    <p class="sub">The stories I keep coming back to: from Scripture and the prophets, the Stoics, the old philosophers, and builders of our own time. Each one is retold in plain words, with the lesson it carries and how I apply it to building.</p></div>
+    <p class="sub">The stories I keep coming back to: from the Bible, the prophets and Islamic tradition, Rumi’s Masnavi, the Stoics and philosophers, the existentialists and Jung, and builders of our own time. Each one is retold in plain words, with the lesson it carries and how I apply it to building.</p></div>
+  <div class="ssearch rv"><svg class="i"><use href="#i-search"/></svg><input id="sSearch" type="search" placeholder="Search stories, people, books or lessons (e.g. Joseph, courage, Nehemiah, love)" aria-label="Search stories"><span class="mono" id="sCount"></span></div>
   <div class="sfil rv" id="sFilters"></div>
   <div class="sgrid" id="sGrid"></div>
-  <p class="snote rv">Retold with respect for every tradition. Quotations are from public-domain texts: the King James Bible (1611), George Long's Marcus Aurelius (1862), and James Legge's Confucius (1861) and Lao Tzu (1891).</p>
+  <div class="sec" id="bibleMap"><div class="sec-head rv"><div><span class="eyebrow">tree ~/bible</span><h2>The whole Bible at a glance</h2><p class="sub" style="margin-top:8px">All 66 books in one line each. Tap a book to see its stories above.</p></div></div>
+    <div class="bmap" id="bMap"></div></div>
+  <p class="snote rv">Retold with respect for every tradition. Quotations are from public-domain texts: the King James Bible (1611), Whinfield and Nicholson’s Rumi, George Long's Marcus Aurelius (1862), and James Legge's Confucius (1861) and Lao Tzu (1891).</p>
 </section>
 
 <!-- ============ LIFE ============ -->
@@ -1484,7 +1498,7 @@ const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'
 (()=>{ const R=window.RUMI; if(!R||!document.getElementById('rTimeline')) return; const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('rTimeline').innerHTML=R.timeline.map(([y,h,p])=>`<div class="card it rv"><span class="yr">${y}</span><h4>${E(h)}</h4><p>${E(p)}</p></div>`).join('');
   document.getElementById('rWorks').innerHTML=R.works.map(([t,e,p])=>`<div class="card hov rwk rv" style="padding:22px"><h3>${E(t)}</h3><em>${E(e)}</em><p>${E(p)}</p></div>`).join('');
-  document.getElementById('rStoryList').innerHTML=R.stories.map(x=>`<article class="card rst rv"><span class="bk">${E(x.b)}</span><h3>${E(x.t)}</h3><p class="s">${E(x.s)}</p><div class="w"><b>The wisdom:</b> ${E(x.w)}</div><p class="me">${E(x.me)}</p></article>`).join('');
+  document.getElementById('rStoryList').innerHTML=R.stories.map(x=>`<article class="card rst rv"><span class="bk">${E(x.b)}</span><h3>${E(x.t)}</h3><p class="s">${E(x.s)}</p><div class="w"><b>The wisdom:</b> ${E(x.w)}</div>${x.me?`<p class="me">${E(x.me)}</p>`:''}</article>`).join('');
   document.getElementById('rWisdom').innerHTML=R.wisdom.map(([b,p],k)=>`<div class="card rv"><span class="n">0${k+1}</span><b>${E(b)}</b><p>${E(p)}</p></div>`).join('');
   document.getElementById('rRead').innerHTML=R.reading.map(([t,e,p])=>`<div class="card rrd rv" style="padding:20px"><h3>${E(t)}</h3><em>${E(e)}</em><p>${E(p)}</p></div>`).join('');
   let qi=0; const q=document.getElementById('rQuote'), qs=document.getElementById('rQsrc');
@@ -1494,14 +1508,35 @@ const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'
 })();
 /* ===== STORIES ===== */
 (()=>{ const S=window.STORIES, g=document.getElementById('sGrid'); if(!S||!g) return; const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ACC={faith:'#0d9488',stoic:'#0284c7',phil:'#7c3aed',build:'#d97706'};
-  g.innerHTML=S.items.map(x=>`<article class="card sc rv" data-c="${x.c}" style="--acc:${ACC[x.c]}"><div class="top"><span class="src">${E(x.src)}</span><span class="tr">${E(x.tr)}</span></div><h3>${E(x.n)}</h3><p class="st">${E(x.s)}</p>${x.q?`<blockquote>“${E(x.q[0])}”<small>— ${E(x.q[1])}</small></blockquote>`:''}<div class="ls"><b>The lesson:</b> ${E(x.l)}</div><p class="bd"><b>For the builder:</b> ${E(x.b)}</p></article>`).join('')
-   + `<a class="card hov sc scard-rumi rv" data-c="phil faith" href="#rumi" style="--acc:#d97706"><div class="top"><span class="src">Masnavi · Divan-e Shams</span><span class="tr">Sufi tradition</span></div><h3>Rumi and Shams of Tabriz →</h3><p class="st">Nine stories from the Masnavi, the friendship that turned a scholar into a poet, and eight lessons, on their own page.</p><div class="ls"><b>Start with:</b> the Song of the Reed and the Elephant in the Dark.</div></a>`;
-  const cats=[['all','All']].concat(S.cats), f=document.getElementById('sFilters');
-  const count=c=>c==='all'?S.items.length+1:g.querySelectorAll(`[data-c~="${c}"]`).length;
-  f.innerHTML=cats.map(([k,t],i)=>`<button data-k="${k}" class="${i?'':'on'}">${t}<small>${count(k)}</small></button>`).join('');
-  f.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); const k=b.dataset.k;
-    g.querySelectorAll('.sc').forEach(c=>{ c.hidden = k!=='all' && !c.dataset.c.split(' ').includes(k); if(!c.hidden) c.classList.add('in'); }); });
+  const ACC={ot:'#0d9488',nt:'#0284c7',parable:'#2563eb',paul:'#4f46e5',john:'#7c3aed',islam:'#059669',rumi:'#d97706',stoic:'#0891b2',phil:'#9333ea',depth:'#be185d',build:'#ea580c'};
+  const rumi=(window.RUMI?RUMI.stories:[]).map(x=>({c:'rumi',n:x.t,src:x.b,tr:'Masnavi · Rumi',s:x.s,l:x.w,b:x.me||null}));
+  const ALL=S.items.concat(rumi);
+  const card=x=>`<article class="card sc" data-c="${x.c}" style="--acc:${ACC[x.c]||'#0d9488'}"><div class="top"><span class="src">${E(x.src)}</span><span class="tr">${E(x.tr)}</span></div><h3>${E(x.n)}</h3><p class="st">${E(x.s)}</p>${x.q?`<blockquote>“${E(x.q[0])}”<small>— ${E(x.q[1])}</small></blockquote>`:''}<div class="ls"><b>The lesson:</b> ${E(x.l)}</div>${x.b?`<p class="bd"><b>For the builder:</b> ${E(x.b)}</p>`:''}</article>`;
+  const hay=ALL.map(x=>[x.n,x.src,x.tr,x.s,x.l,x.b||'',x.q?x.q[0]:''].join(' ').toLowerCase());
+  let cat='all', q='', shown=24; const f=document.getElementById('sFilters'), inp=document.getElementById('sSearch'), cnt=document.getElementById('sCount');
+  const cats=[['all','All']].concat(S.cats);
+  f.innerHTML=cats.map(([k,t])=>`<button data-k="${k}" class="${k==='all'?'on':''}">${t}<small>${k==='all'?ALL.length:ALL.filter(x=>x.c===k).length}</small></button>`).join('');
+  function render(){ const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list=ALL.map((x,k)=>[x,k]).filter(([x,k])=>(cat==='all'||x.c===cat)&&terms.every(t=>hay[k].includes(t)));
+    const vis=list.slice(0,shown);
+    g.innerHTML=vis.map(([x])=>card(x)).join('')+(list.length?'':'<p class="sub" style="grid-column:1/-1">No stories match that search yet.</p>');
+    cnt.textContent=list.length+' stor'+(list.length===1?'y':'ies');
+    let m=document.getElementById('sMore'); if(!m){ m=document.createElement('div'); m.className='smore'; m.id='sMore'; g.after(m); }
+    m.innerHTML=list.length>shown?`<button class="btn btn-g">Show more (${list.length-shown} left)</button>`:'';
+    if(m.firstChild) m.firstChild.onclick=()=>{ shown+=24; render(); };
+    requestAnimationFrame(()=>g.querySelectorAll('.sc').forEach(c=>c.classList.add('in')));
+  }
+  f.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cat=b.dataset.k; shown=24; render(); });
+  let t; inp.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ q=inp.value.trim(); shown=q?999:24; render(); },120); });
+  render();
+  // Bible map
+  const bm=document.getElementById('bMap'); if(bm&&window.BIBLE_MAP){ let last='', idx=0;
+    const testament=k=>k<39?'Old Testament':'New Testament';
+    bm.innerHTML=BIBLE_MAP.map(([grp,book,sum],k)=>{ const h=testament(k)+' · '+grp; const head=h!==last?`<h4>${h}</h4>`:''; last=h;
+      const n=ALL.filter(x=>x.src.toLowerCase().includes(book.toLowerCase())).length;
+      return head+`<button data-book="${E(book)}"><i>${n?n+' stor'+(n>1?'ies':'y'):''}</i><b>${E(book)}</b><small>${E(sum)}</small></button>`; }).join('');
+    bm.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; inp.value=b.dataset.book; q=b.dataset.book; cat='all'; shown=999; f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k==='all')); render(); scrollTo({top:inp.getBoundingClientRect().top+scrollY-90,behavior:'smooth'}); });
+  }
 })();
 /* ===== ARTICLES ===== */
 const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1897,7 +1932,7 @@ $('#printBtn').onclick = () => { try{ window.print(); }catch(e){} };
   const go = v => () => { close(); location.hash = v; };
   const ext = u => () => { close(); window.open(u,'_blank','noopener'); };
   const say = t => { out.innerHTML='<div class="msg">'+t.replace(/</g,'&lt;')+'</div>'; };
-  const cmds = [['home','landing page',go('home')],['about','who I am',go('about')],['inspiration','icons that inspire me',go('inspiration')],['rumi','Rumi: Masnavi, Shams, stories',go('rumi')],['stories','stories & wisdom: scripture, stoics, philosophers',go('stories')],['life','photos: life & work',go('life')],['experience','career & certs',go('experience')],['projects','all projects',go('projects')],['mobkazi','product ecosystem',go('mobkazi')],['designs','design gallery',go('designs')],['learning','learning hub / academy',go('learning')],['writing','articles',go('writing')],['resume','resume',go('resume')],['documents','certificates & letters',go('documents')],['contact','get in touch',go('contact')],
+  const cmds = [['home','landing page',go('home')],['about','who I am',go('about')],['inspiration','icons that inspire me',go('inspiration')],['rumi','Rumi: Masnavi, Shams, stories',go('rumi')],['stories','stories & wisdom: Bible, Rumi, stoics, Jung, Nietzsche',go('stories')],['life','photos: life & work',go('life')],['experience','career & certs',go('experience')],['projects','all projects',go('projects')],['mobkazi','product ecosystem',go('mobkazi')],['designs','design gallery',go('designs')],['learning','learning hub / academy',go('learning')],['writing','articles',go('writing')],['resume','resume',go('resume')],['documents','certificates & letters',go('documents')],['contact','get in touch',go('contact')],
     ['theme','toggle light / dark',()=>{ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); close(); }],
     ['cv','preview my CV',()=>{ close(); openViewer(docList(),0); }],['academy','free computer packages track',go('academy/computer-packages')],['mpesa','M-PESA kiosk workshop',go('academy/coffee-kiosk')],...ARTICLES.map(a=>['read '+a.slug.split('-').slice(0,2).join('-'),a.title.slice(0,44)+(a.title.length>44?'…':''),go('article/'+a.slug)]),['github','open GitHub ↗',ext('https://github.com/IsaacZachary')],['linkedin','open LinkedIn ↗',ext('https://linkedin.com/in/isaaczachary/')],['whatsapp','chat on WhatsApp ↗',ext('https://wa.me/254759325915')],
     ['whoami','print bio',()=>say('Isaac Zachary. Founder & lead engineer, MobKazi.\nSoftware · DevOps · Networks & security systems.')],

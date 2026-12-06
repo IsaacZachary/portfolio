@@ -47,7 +47,7 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, open s
 
 ## Stories & Wisdom
 
-A library page at `#stories` with 22 retold stories, filterable by Scripture & faith (Cain and Abel, Enoch, Abraham and Isaac, Isaac's wells, Jacob and Esau, Moses, Job, Solomon, Jesus, Paul, Prophet Muhammad), Stoics (Zeno, Epictetus, Marcus Aurelius, Seneca), Philosophers (Socrates, Plato, Diogenes, Confucius, Lao Tzu) and Builders & leaders (Tesla, Obama), plus a link to the Rumi page. Each has the lesson and a "for the builder" takeaway. Quotes are from public-domain texts only. Content lives in `assets/v2/content-stories.js`.
+A searchable library at `#stories` with 190+ stories retold in plain English, each with its lesson and a "for the builder" takeaway, filterable by Old Testament, Gospels & Acts, Parables of Jesus, Paul's letters, Letters & Revelation, Islamic tradition, Rumi & the Masnavi, Stoics, Philosophers, Existentialists & depth psychology (Jung, Nietzsche, Camus, Kierkegaard, Dostoevsky, Frankl…) and Builders & leaders (Tesla, Obama, Mandela, Wangari Maathai…). It also has a 66-book "whole Bible at a glance" map that links each book to its stories. Quotes come only from public-domain texts. Content lives in `assets/v2/content-stories.js` and `assets/v2/content-rumi.js`.
 
 ## Rumi
 
