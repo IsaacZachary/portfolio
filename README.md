@@ -45,6 +45,10 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, open s
 - The public "visits" counter in the sidebar and footer appears once **Settings → Allow adding visitor counts on your website** is turned on in GoatCounter.
 - The **"visitors from" marquee** on Home (countries with flags) is served by the Netlify Function `netlify/functions/visitors.mjs` at `/api/visitors`, which reads GoatCounter's API with the `GOATCOUNTER_TOKEN` environment variable (set in Netlify → Site configuration → Environment variables). The token never reaches the browser; responses are cached for 10 minutes.
 
+## Stories & Wisdom
+
+A library page at `#stories` with 22 retold stories, filterable by Scripture & faith (Cain and Abel, Enoch, Abraham and Isaac, Isaac's wells, Jacob and Esau, Moses, Job, Solomon, Jesus, Paul, Prophet Muhammad), Stoics (Zeno, Epictetus, Marcus Aurelius, Seneca), Philosophers (Socrates, Plato, Diogenes, Confucius, Lao Tzu) and Builders & leaders (Tesla, Obama), plus a link to the Rumi page. Each has the lesson and a "for the builder" takeaway. Quotes are from public-domain texts only. Content lives in `assets/v2/content-stories.js`.
+
 ## Rumi
 
 A page on Mawlana Jalal al-Din Rumi at `#rumi`: a timeline of his life, the Masnavi and his other works, the friendship with Shams of Tabriz, nine Masnavi stories retold in plain English with their lessons, and a reading list. Quoted lines come only from public-domain translations (Whinfield 1887, Nicholson 1926). Content lives in `assets/v2/content-rumi.js`.
