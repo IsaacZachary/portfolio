@@ -445,6 +445,13 @@ footer .visits{display:inline;font-size:inherit;margin:0}footer .visits[hidden]{
 @keyframes vmq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.vmq-t{animation:none}}
 .motto{font-size:clamp(19px,2.2vw,26px);font-weight:650;letter-spacing:-.02em;margin:14px 0 6px;color:var(--text);display:inline-block;padding-left:14px;border-left:3px solid var(--amber);font-style:italic}
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:34px}
+.cvc{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.cvc .dthumb{aspect-ratio:3/4}
+.cvc .dthumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cvc .bd{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cvc b{font-size:15px;line-height:1.3}.cvc small{color:var(--dim);font-size:12.5px;line-height:1.45;flex:1}
+.cvc .row{display:flex;gap:6px;margin-top:6px}.cvc .row .btn{flex:1;justify-content:center}
 /* instant-feel loading */
 .tile,.dthumb,.pc .shot,.reel,.strip figure,.feat-img,.ph-card,.slides{background-image:linear-gradient(100deg,transparent 30%,rgba(148,163,184,.14) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -1106,6 +1113,10 @@ footer a:hover{color:var(--teal)}
 <!-- ============ RESUME ============ -->
 <section class="view" id="v-resume" data-title="Resume" hidden>
   <div class="ph no-print" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><span class="eyebrow">cat resume.md</span><h1>Resume</h1></div><div class="cta" style="margin:0"><a class="btn btn-p" href="pdf/Isaac_Zachary_CV.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Download PDF</a><button class="btn btn-g" id="printBtn">Print</button></div></div>
+  <div class="sec no-print" style="margin-top:0">
+    <div class="sec-head rv"><div><span class="eyebrow">ls ~/cv --targeted</span><h2>A CV for the role you're hiring for</h2><p class="sub" style="margin-top:8px">Nine focused versions of my CV, each built around one kind of role. Preview, print, download or share.</p></div></div>
+    <div class="cvgrid" id="cvGrid"></div>
+  </div>
   <article class="card resume rv">
     <header><div style="display:flex;gap:18px;align-items:center"><img src="assets/v2/life/headshot-sm.webp" alt="Isaac Zachary headshot" style="width:86px;height:104px;object-fit:cover;object-position:50% 25%;border-radius:12px;border:1px solid var(--line)"><div><h1>Isaac Siko Zachary</h1><div class="ttl">Software Engineer · DevOps · Network & Security Systems</div></div></div><div class="ct">izachdev@gmail.com<br>+254 759 325 915<br>linkedin.com/in/isaaczachary<br>github.com/IsaacZachary</div></header>
     <h5>Profile</h5>
@@ -1269,7 +1280,7 @@ const projects = [
 const pcats = [['all','All'],['product','Products'],['infra','Infrastructure'],['ai','AI'],['web','Web'],['field','Field']];
 
 const jobs = [
-  {now:1, t:'Founder & Lead Engineer · Software Developer', o:'MobKazi Technologies', w:'Feb 2026 – Present · building since 2024', b:['Architect, build and run MobKazi: Business OS (POS, ERP, apps), Shauri, Sentinel/WaqForce, SomaSteps, ISP and Jambo, on React, TypeScript, Django REST and PostgreSQL','Deploy and maintain apps on cloud and Linux servers with containers, secure routing and domain management; own CI/CD, the VPS, Nginx/Traefik, Cloudflare DNS and SSL','Monitor availability and performance; troubleshoot application, API, database, network and server issues','Deliver client platforms such as swiftsport.co.ke, the Macvey agency site and Ecomax; design and install CCTV, access control and business networks; lead onboarding and training'], tags:['React','TypeScript','Django REST','PostgreSQL','Docker','CI/CD']},
+  {now:1, t:'Founder & Lead Engineer · Software Developer', o:'MobKazi Technologies', w:'Jan 2024 – Present', b:['Architect, build and run MobKazi: Business OS (POS, ERP, apps), Shauri, Sentinel/WaqForce, SomaSteps, ISP and Jambo, on React, TypeScript, Django REST and PostgreSQL','Deploy and maintain apps on cloud and Linux servers with containers, secure routing and domain management; own CI/CD, the VPS, Nginx/Traefik, Cloudflare DNS and SSL','Monitor availability and performance; troubleshoot application, API, database, network and server issues','Deliver client platforms such as swiftsport.co.ke, the Macvey agency site and Ecomax; design and install CCTV, access control and business networks; lead onboarding and training'], tags:['React','TypeScript','Django REST','PostgreSQL','Docker','CI/CD']},
   {t:'Software & Security Systems Consultant', o:'SSL Security Ltd', w:'Ongoing engagements', b:['Delivered the WaqForce patrol application for patrols, checkpoints and incident records (Oct 2026)','Relief support in SSL-managed control rooms at Pharo School and Starehe Boys for CCTV monitoring and networking','Network infrastructure, POS configuration and troubleshooting at Koma Gardens; visual camera and Wi-Fi layouts for a Ruaka site'], tags:['WaqForce','CCTV','Networking']},
   {t:'Technical Support Lead', o:'First Basics Technologies Ltd (ISP)', w:'Jul 2025 – Dec 2025', b:['Supervised support desk operations and resolved escalated technical issues','Oversaw quality assurance, resource allocation and performance tracking','Coordinated with cross-functional teams on service delivery, client communication and reporting'], tags:['Leadership','QA','ISP operations']},
   {t:'Support Staff Volunteer & Mentor', o:'Power Learn Project (PLP)', w:'Mar 2025 – Jun 2025', b:['Resolved LMS issues through email and ticketing; guided learners through technical challenges and reviewed hackathon code','Helped run AI Safari, Vibe Coding and Coffee & Code (TUK edition); mentored ~15 developers using agentic workflows'], tags:['Mentoring','Support','Pan-African tech']},
@@ -1359,6 +1370,13 @@ const articles = [
 const road = [['Linux Fundamentals','done',100,'Command line, file systems, permissions, package management, servers'],['Networking','done',100,'TCP/IP, DNS, VLANs, firewalls, Wi-Fi, troubleshooting in the field'],['Containers: Docker & Compose','done',100,'Production stacks on the MobKazi VPS: multi-container apps, networks, volumes'],['Reverse proxies & TLS','done',100,'Nginx, Traefik, Coolify, Cloudflare DNS, Let\'s Encrypt'],['CI/CD','prog',90,'GitHub Actions, automated builds, tests and zero-downtime deploys'],['Infrastructure as Code (Terraform)','prog',55,'Used on ZakaFlow; modules, state, AWS provisioning'],['Monitoring & Observability','prog',45,'Health checks, logs and alerts; next up: Prometheus and Grafana'],['Kubernetes','next',30,'Pods, services, deployments, Helm basics']];
 
 
+const cvset = [['it-support','IT & Technical Support','Troubleshooting, ticketing, Windows/Linux, networks'],['software-development','Software Development','Full-stack apps, APIs, databases, M-PESA'],['devops-sysadmin','DevOps & Systems Admin','Linux, Docker, CI/CD, hosting, DNS & SSL'],['cctv-network','CCTV & Network Systems','Surveillance, cabling, Wi-Fi, field support'],['implementation','Implementation & Customer Success','POS/ERP rollout, onboarding, training'],['tech-leadership','Technical Leadership','Support lead, delivery coordination'],['training-writing','Training & Technical Writing','Teaching, mentoring, my 85-page booklet'],['design-content','Design & Digital Content','Branding, Canva, websites, promo work'],['academic','Academic & Scholarship','Education, results, research interests']];
+const CVD='docs/cvs/';
+const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'+sl+'.pdf']);
+(()=>{ const g=document.getElementById('cvGrid'); if(!g) return;
+  g.innerHTML=cvset.map(([sl,t,d],k)=>`<div class="card hov cvc rv"><a class="dthumb" href="#" data-cv="${k}" aria-label="Preview ${t} CV"><img src="${CVD}thumbs/${sl}.webp" alt="${t} CV, page 1" loading="lazy" decoding="async"></a><div class="bd"><b>${t}</b><small>${d}</small><div class="row"><a class="btn btn-p btn-sm" href="#" data-cv="${k}">Preview</a><a class="btn btn-g btn-sm" href="${CVD}isaac-zachary-cv-${sl}.pdf" download>PDF</a></div></div></div>`).join('');
+  g.addEventListener('click',e=>{ const a=e.target.closest('[data-cv]'); if(!a) return; e.preventDefault(); openViewer(cvItems(),+a.dataset.cv); });
+})();
 /* ===== ARTICLES ===== */
 const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
