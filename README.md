@@ -49,6 +49,12 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, open s
 
 Stories, Rumi tales, articles and Academy lessons have a **Listen** button that reads them aloud with the browser's built-in voices (Web Speech API, no audio files or third-party service). A floating player shows the sentence being read, with pause, previous/next, speed (0.8× to 1.5×, remembered) and stop. "Play all" on the Stories page reads every story currently shown, one after another. Hidden automatically on browsers without speech support.
 
+## Academy: Arabic from Zero
+
+`assets/v2/content-academy-arabic.js` adds an 18-unit Arabic track (alphabet → verb forms → Gulf dialect) to `window.COURSES`. Every Arabic word is a `.say` button (or `.arx` span) that `TTS.say()` speaks with the device’s Arabic voice (male voices preferred, rate 0.8); a hint appears if no Arabic voice is installed. Each unit highlights Swahili words borrowed from Arabic.
+
+**Voices:** the narrator prefers male English voices; the 🗣 button in the player cycles through the device’s English voices and remembers the choice (`iz-tts-voice`).
+
 ## Stories & Wisdom
 
 **Full-story reader** (`#story/<slug>`): long-form retellings live in `assets/v2/stories-full*.js` as `window.FULL[title] = [paragraphs]`. Any card whose title has a FULL entry gets a "Read the full story" button, appears under the 📖 Full stories filter, and opens in a book-style reader with Listen, Share and previous/next. Add a story by adding its title key to one of those files.
