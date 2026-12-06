@@ -514,6 +514,10 @@ footer .visits{display:inline;font-size:inherit;margin:0}footer .visits[hidden]{
 .bmap button:hover{border-color:var(--teal);transform:translateY(-2px)}
 .bmap button b{display:block;font-size:14.5px;color:var(--text)}.bmap button small{font-size:12.5px;color:var(--muted);line-height:1.45}
 .bmap button i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--amber);float:right}
+.deeper{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(22px,3vw,34px);margin-top:34px;background:linear-gradient(135deg,var(--panel),var(--bg-soft))}
+.deeper h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;margin:8px 0 10px}.deeper p{color:var(--muted);line-height:1.7;max-width:760px}.deeper p b{color:var(--text)}
+.deeper-ic{width:110px;height:110px;border-radius:28px;display:grid;place-items:center;font-size:42px;color:#fff;background:linear-gradient(135deg,#0b1220,#334155);box-shadow:0 24px 50px -20px rgba(2,6,23,.6)}
+@media (max-width:700px){.deeper{grid-template-columns:1fr}.deeper-ic{display:none}}
 /* instant-feel loading */
 .tile,.dthumb,.pc .shot,.reel,.strip figure,.feat-img,.ph-card,.slides{background-image:linear-gradient(100deg,transparent 30%,rgba(148,163,184,.14) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -1042,6 +1046,10 @@ footer a:hover{color:var(--teal)}
   <div class="ssearch rv"><svg class="i"><use href="#i-search"/></svg><input id="sSearch" type="search" placeholder="Search stories, people, books or lessons (e.g. Joseph, courage, Nehemiah, love)" aria-label="Search stories"><span class="mono" id="sCount"></span></div>
   <div class="sfil rv" id="sFilters"></div>
   <div class="sgrid" id="sGrid"></div>
+  <div class="card rv deeper"><div><span class="eyebrow">go deeper · recommended</span><h3>Eternalised: In Pursuit of Meaning</h3>
+    <p>Many of the thinkers in the <b>Existentialists & depth psychology</b> section (Jung, Nietzsche, Camus, Kierkegaard, Dostoevsky and the Stoics) are explored in long, beautifully made videos on the Eternalised channel. Its stated purpose: to be a small light that shines for others in a dark world. Human-made, not AI-generated.</p>
+    <div class="cta" style="margin-top:14px"><a class="btn btn-p" href="https://www.youtube.com/@Eternalised" target="_blank" rel="noopener">Watch on YouTube ↗</a><a class="btn btn-g" href="https://substack.com/@eternalised" target="_blank" rel="noopener">Substack ↗</a><a class="btn btn-g" href="https://eternalisedofficial.com/subscribe" target="_blank" rel="noopener">Free newsletter ↗</a></div></div>
+    <div class="deeper-ic" aria-hidden="true">▶</div></div>
   <div class="sec" id="bibleMap"><div class="sec-head rv"><div><span class="eyebrow">tree ~/bible</span><h2>The whole Bible at a glance</h2><p class="sub" style="margin-top:8px">All 66 books in one line each. Tap a book to see its stories above.</p></div></div>
     <div class="bmap" id="bMap"></div></div>
   <p class="snote rv">Retold with respect for every tradition. Quotations are from public-domain texts: the King James Bible (1611), Whinfield and Nicholson’s Rumi, George Long's Marcus Aurelius (1862), and James Legge's Confucius (1861) and Lao Tzu (1891).</p>
