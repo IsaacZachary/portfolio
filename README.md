@@ -45,6 +45,10 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com) (free, open s
 - The public "visits" counter in the sidebar and footer appears once **Settings → Allow adding visitor counts on your website** is turned on in GoatCounter.
 - The **"visitors from" marquee** on Home (countries with flags) is served by the Netlify Function `netlify/functions/visitors.mjs` at `/api/visitors`, which reads GoatCounter's API with the `GOATCOUNTER_TOKEN` environment variable (set in Netlify → Site configuration → Environment variables). The token never reaches the browser; responses are cached for 10 minutes.
 
+## Listen mode
+
+Stories, Rumi tales, articles and Academy lessons have a **Listen** button that reads them aloud with the browser's built-in voices (Web Speech API, no audio files or third-party service). A floating player shows the sentence being read, with pause, previous/next, speed (0.8× to 1.5×, remembered) and stop. "Play all" on the Stories page reads every story currently shown, one after another. Hidden automatically on browsers without speech support.
+
 ## Stories & Wisdom
 
 A searchable library at `#stories` with 190+ stories retold in plain English, each with its lesson and a "for the builder" takeaway, filterable by Old Testament, Gospels & Acts, Parables of Jesus, Paul's letters, Letters & Revelation, Islamic tradition, Rumi & the Masnavi, Stoics, Philosophers, Existentialists & depth psychology (Jung, Nietzsche, Camus, Kierkegaard, Dostoevsky, Frankl…) and Builders & leaders (Tesla, Obama, Mandela, Wangari Maathai…). It also has a 66-book "whole Bible at a glance" map that links each book to its stories. Quotes come only from public-domain texts. Content lives in `assets/v2/content-stories.js` and `assets/v2/content-rumi.js`.

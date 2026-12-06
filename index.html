@@ -518,6 +518,28 @@ footer .visits{display:inline;font-size:inherit;margin:0}footer .visits[hidden]{
 .deeper h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;margin:8px 0 10px}.deeper p{color:var(--muted);line-height:1.7;max-width:760px}.deeper p b{color:var(--text)}
 .deeper-ic{width:110px;height:110px;border-radius:28px;display:grid;place-items:center;font-size:42px;color:#fff;background:linear-gradient(135deg,#0b1220,#334155);box-shadow:0 24px 50px -20px rgba(2,6,23,.6)}
 @media (max-width:700px){.deeper{grid-template-columns:1fr}.deeper-ic{display:none}}
+/* ===== listen (text-to-speech) ===== */
+.listen{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:12.5px;font-weight:600;transition:.2s;flex:none}
+.listen svg{width:14px;height:14px;fill:currentColor}
+.listen:hover{border-color:var(--teal);color:var(--teal)}
+.listen.on,.listen.on:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.listen.big{height:38px;padding:0 16px 0 12px;font-size:14px}
+.no-tts .listen,.no-tts #ttsBar{display:none!important}
+.speaking{outline:2px solid var(--teal);outline-offset:3px;box-shadow:0 0 0 8px var(--teal-soft)!important}
+#ttsBar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:120;width:min(680px,calc(100% - 24px));background:#0b1220;color:#e6edf3;border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;box-shadow:0 30px 70px -20px rgba(2,6,23,.7);transition:transform .35s cubic-bezier(.2,.9,.25,1.1)}
+#ttsBar.show{transform:translate(-50%,0)}
+#ttsBar .eq{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0d9488,#d97706);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:9px}
+#ttsBar .eq i{width:4px;border-radius:2px;background:#fff;height:30%;animation:eq 1s ease-in-out infinite}
+#ttsBar .eq i:nth-child(2){animation-delay:.2s}#ttsBar .eq i:nth-child(3){animation-delay:.4s}#ttsBar .eq i:nth-child(4){animation-delay:.1s}
+#ttsBar.paused .eq i{animation-play-state:paused}
+@keyframes eq{50%{height:100%}}
+#ttsBar .tt{min-width:0}#ttsBar .tt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttsBar .tt small{display:block;font-size:12.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#ttsBar .pr{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:7px;overflow:hidden}#ttsBar .pr i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#f59e0b);transition:width .3s}
+#ttsBar .ct{display:flex;gap:6px;align-items:center}
+#ttsBar button{height:36px;min-width:36px;padding:0 10px;border-radius:11px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+#ttsBar button:hover{background:rgba(255,255,255,.2)}#ttsBar button svg{width:16px;height:16px;fill:#fff}
+@media (max-width:520px){#ttsBar{grid-template-columns:1fr auto}#ttsBar .eq{display:none}#ttsBar #ttsRate{display:none}}
 /* instant-feel loading */
 .tile,.dthumb,.pc .shot,.reel,.strip figure,.feat-img,.ph-card,.slides{background-image:linear-gradient(100deg,transparent 30%,rgba(148,163,184,.14) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
 @keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -1022,7 +1044,7 @@ footer a:hover{color:var(--teal)}
     <div class="grid g3" id="rWorks"></div></div>
 
   <div class="sec" id="rShams"><div class="card rshams rv">
-    <div><span class="eyebrow">the sun of tabriz</span><h2>Shams: the friend who changed everything</h2>
+    <div data-say><span class="eyebrow">the sun of tabriz</span><h2>Shams: the friend who changed everything</h2><button class="listen big" style="margin-bottom:14px" aria-label="Listen to the story of Shams"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen</button>
     <p>In 1244 Rumi was a respected scholar and teacher in Konya. Then Shams al-Din of Tabriz arrived, a wandering dervish in his sixties, blunt and impatient with book learning. Legend says he asked Rumi a question so sharp that the scholar had no answer, and in another telling he threw Rumi's books into water, then pulled them out dry.</p>
     <p>Whatever happened, the two became inseparable. Rumi stopped teaching and spent months in conversation with his friend. His students grew jealous, and Shams left, came back, and around 1248 vanished for good. Some accounts say he was killed. Rumi searched for him, then stopped searching, saying that what he had been looking for was already inside him.</p>
     <p>That loss turned Rumi into a poet. He signed thousands of his poems not with his own name but with his friend's, so the collection is called the <b>Divan-e Shams-e Tabrizi</b>: the Collected Poems of Shams of Tabriz. "Shams" means the sun.</p></div>
@@ -1043,7 +1065,7 @@ footer a:hover{color:var(--teal)}
 <section class="view" id="v-stories" data-title="Stories & Wisdom" hidden>
   <div class="ph"><span class="eyebrow">ls ~/library</span><h1>Stories & <span class="grad">wisdom</span></h1>
     <p class="sub">The stories I keep coming back to: from the Bible, the prophets and Islamic tradition, Rumi’s Masnavi, the Stoics and philosophers, the existentialists and Jung, and builders of our own time. Each one is retold in plain words, with the lesson it carries and how I apply it to building.</p></div>
-  <div class="ssearch rv"><svg class="i"><use href="#i-search"/></svg><input id="sSearch" type="search" placeholder="Search stories, people, books or lessons (e.g. Joseph, courage, Nehemiah, love)" aria-label="Search stories"><span class="mono" id="sCount"></span></div>
+  <div class="ssearch rv"><svg class="i"><use href="#i-search"/></svg><input id="sSearch" type="search" placeholder="Search stories, people, books or lessons (e.g. Joseph, courage, Nehemiah, love)" aria-label="Search stories"><span class="mono" id="sCount"></span><button class="listen" id="sListenAll" aria-label="Listen to all shown stories"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play all</button></div>
   <div class="sfil rv" id="sFilters"></div>
   <div class="sgrid" id="sGrid"></div>
   <div class="card rv deeper"><div><span class="eyebrow">go deeper · recommended</span><h3>Eternalised: In Pursuit of Meaning</h3>
@@ -1313,6 +1335,9 @@ footer a:hover{color:var(--teal)}
 </div>
 
 <!-- lightbox -->
+<div id="ttsBar" role="region" aria-label="Audio player" aria-live="polite"><div class="eq"><i></i><i></i><i></i><i></i></div>
+  <div class="tt"><b id="ttsTitle">Listening</b><small id="ttsLine"></small><div class="pr"><i id="ttsProg"></i></div></div>
+  <div class="ct"><button id="ttsPrev" aria-label="Previous">⏮</button><button id="ttsPlay" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><button id="ttsNext" aria-label="Next">⏭</button><button id="ttsRate" aria-label="Speed">1×</button><button id="ttsStop" aria-label="Stop">✕</button></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview">
   <div class="lb-bar"><div class="lb-meta"><b id="lbT"></b><small id="lbC"></small></div>
     <div class="lb-act">
@@ -1506,7 +1531,7 @@ const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'
 (()=>{ const R=window.RUMI; if(!R||!document.getElementById('rTimeline')) return; const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('rTimeline').innerHTML=R.timeline.map(([y,h,p])=>`<div class="card it rv"><span class="yr">${y}</span><h4>${E(h)}</h4><p>${E(p)}</p></div>`).join('');
   document.getElementById('rWorks').innerHTML=R.works.map(([t,e,p])=>`<div class="card hov rwk rv" style="padding:22px"><h3>${E(t)}</h3><em>${E(e)}</em><p>${E(p)}</p></div>`).join('');
-  document.getElementById('rStoryList').innerHTML=R.stories.map(x=>`<article class="card rst rv"><span class="bk">${E(x.b)}</span><h3>${E(x.t)}</h3><p class="s">${E(x.s)}</p><div class="w"><b>The wisdom:</b> ${E(x.w)}</div>${x.me?`<p class="me">${E(x.me)}</p>`:''}</article>`).join('');
+  document.getElementById('rStoryList').innerHTML=R.stories.map(x=>`<article class="card rst rv" data-say><span class="bk" style="display:flex;justify-content:space-between;gap:8px;align-items:center">${E(x.b)}<button class="listen" aria-label="Listen to ${E(x.t)}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen</button></span><h3>${E(x.t)}</h3><p class="s">${E(x.s)}</p><div class="w"><b>The wisdom:</b> ${E(x.w)}</div>${x.me?`<p class="me">${E(x.me)}</p>`:''}</article>`).join('');
   document.getElementById('rWisdom').innerHTML=R.wisdom.map(([b,p],k)=>`<div class="card rv"><span class="n">0${k+1}</span><b>${E(b)}</b><p>${E(p)}</p></div>`).join('');
   document.getElementById('rRead').innerHTML=R.reading.map(([t,e,p])=>`<div class="card rrd rv" style="padding:20px"><h3>${E(t)}</h3><em>${E(e)}</em><p>${E(p)}</p></div>`).join('');
   let qi=0; const q=document.getElementById('rQuote'), qs=document.getElementById('rQsrc');
@@ -1514,12 +1539,54 @@ const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'
   showQ(); setInterval(()=>{ if(!document.getElementById('v-rumi').hidden) showQ(); },7000);
   document.querySelectorAll('#v-rumi [data-to]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const el=document.getElementById(a.dataset.to); if(el) scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'}); }));
 })();
+/* ===== LISTEN (text-to-speech) ===== */
+const TTS=(()=>{ const ok='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; if(!ok){ document.documentElement.classList.add('no-tts'); return {play(){},stop(){}}; }
+  const syn=speechSynthesis, bar=document.getElementById('ttsBar'), $t=document.getElementById('ttsTitle'), $l=document.getElementById('ttsLine'), $p=document.getElementById('ttsProg'), $play=document.getElementById('ttsPlay');
+  const PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>', PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  let voice=null, rate=+(localStorage.getItem('iz-tts-rate')||1), queue=[], qi=0, chunks=[], ci=0, paused=false, activeBtn=null, activeEl=null, token=0;
+  const pickVoice=()=>{ const vs=syn.getVoices(); const pref=[/Natural/i,/Google UK English Male/i,/Google UK English Female/i,/Google US English/i,/Microsoft (Guy|Ryan|Aria|Jenny|Sonia)/i,/Daniel|Samantha|Karen|Moira/i];
+    for(const r of pref){ const v=vs.find(v=>r.test(v.name)&&/^en/i.test(v.lang)); if(v) return v; } return vs.find(v=>/^en[-_](GB|KE|US)/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null; };
+  voice=pickVoice(); syn.onvoiceschanged=()=>{ voice=pickVoice(); };
+  const rateBtn=document.getElementById('ttsRate'); rateBtn.textContent=rate+'×';
+  const textOf=el=>{ const c=el.cloneNode(true); c.querySelectorAll('.listen,button,pre,.cp,.toc,svg,script,style,.lfoot,.labcard input,.src,.tr,.bk,.eyebrow,.k').forEach(n=>n.remove());
+    c.querySelectorAll('h1,h2,h3,h4,blockquote small').forEach(n=>{ const t=n.textContent.trim(); if(t&&!/[.!?:]$/.test(t)) n.insertAdjacentText('beforeend','.'); });
+    c.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,div,small,span').forEach(n=>n.insertAdjacentText('beforeend',' '));
+    return c.textContent.replace(/\s\u00b7\s/g,', ').replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').replace(/ ([.,;:!?])/g,'$1').trim(); };
+  const split=t=>{ const out=[]; (t.match(/[^.!?]+[.!?]+["’')\]]*|[^.!?]+$/g)||[t]).forEach(s=>{ s=s.trim(); if(!s) return; while(s.length>220){ let k=s.lastIndexOf(',',220); if(k<80) k=s.lastIndexOf(' ',220); out.push(s.slice(0,k+1)); s=s.slice(k+1).trim(); } out.push(s); }); return out; };
+  const mark=on=>{ if(activeEl) activeEl.classList.toggle('speaking',on); if(activeBtn) activeBtn.classList.toggle('on',on); };
+  function show(){ bar.classList.add('show'); bar.classList.toggle('paused',paused); $play.innerHTML=paused?PLAY:PAUSE; $play.setAttribute('aria-label',paused?'Play':'Pause'); }
+  function speakChunk(){ const my=token; if(ci>=chunks.length){ next(); return; }
+    const u=new SpeechSynthesisUtterance(chunks[ci]); if(voice) u.voice=voice; u.lang=voice?voice.lang:'en-GB'; u.rate=rate; u.pitch=1;
+    u.onend=()=>{ if(my!==token) return; ci++; speakChunk(); }; u.onerror=e=>{ if(my!==token||e.error==='interrupted'||e.error==='canceled') return; ci++; speakChunk(); };
+    $l.textContent=chunks[ci]; $p.style.width=Math.round(ci/chunks.length*100)+'%'; syn.speak(u); }
+  function startItem(){ const it=queue[qi]; mark(false); activeEl=it.el; activeBtn=it.btn; mark(true);
+    $t.textContent=(queue.length>1?`${qi+1}/${queue.length} · `:'')+it.title; chunks=split(it.text); ci=0;
+    if(it.el && queue.length>1){ const r=it.el.getBoundingClientRect(); if(r.top<80||r.bottom>innerHeight) scrollTo({top:r.top+scrollY-120,behavior:'smooth'}); }
+    speakChunk(); }
+  function next(){ if(qi<queue.length-1){ qi++; startItem(); } else stop(); }
+  function prev(){ token++; syn.cancel(); if(ci>1){ ci=Math.max(0,ci-2); token++; const t=token; setTimeout(()=>{ if(t===token) speakChunk(); },60); return; } if(qi>0){ qi--; } setTimeout(startItem,60); }
+  function play(items){ token++; syn.cancel(); queue=items.filter(i=>i.text); qi=0; paused=false; if(!queue.length) return; show(); setTimeout(startItem,80); }
+  function stop(){ token++; syn.cancel(); mark(false); activeEl=activeBtn=null; queue=[]; paused=false; bar.classList.remove('show'); $p.style.width='0'; }
+  function toggle(){ if(!queue.length) return; if(paused){ paused=false; syn.resume(); if(!syn.speaking){ token++; speakChunk(); } } else { paused=true; syn.pause(); } show(); }
+  $play.onclick=toggle; document.getElementById('ttsStop').onclick=stop;
+  document.getElementById('ttsNext').onclick=()=>{ token++; syn.cancel(); paused=false; show(); if(qi<queue.length-1){ qi++; setTimeout(startItem,60); } else { ci=Math.min(ci+1,chunks.length); setTimeout(speakChunk,60); } };
+  document.getElementById('ttsPrev').onclick=()=>{ paused=false; show(); prev(); };
+  rateBtn.onclick=()=>{ const R=[0.8,1,1.15,1.3,1.5]; rate=R[(R.indexOf(rate)+1)%R.length]||1; rateBtn.textContent=rate+'×'; try{ localStorage.setItem('iz-tts-rate',rate); }catch(e){} if(queue.length&&!paused){ token++; syn.cancel(); const t=token; setTimeout(()=>{ if(t===token) speakChunk(); },60); } };
+  // Chrome stops long speech after ~15s unless nudged
+  setInterval(()=>{ if(syn.speaking&&!paused){ syn.pause(); syn.resume(); } },12000);
+  addEventListener('hashchange',stop); addEventListener('beforeunload',()=>syn.cancel());
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&queue.length&&!document.getElementById('lb').classList.contains('open')) stop(); });
+  // any .listen button inside a [data-say] block
+  document.addEventListener('click',e=>{ const b=e.target.closest('.listen[data-auto], [data-say] .listen'); if(!b||b.id) return; e.preventDefault(); e.stopPropagation();
+    if(b.classList.contains('on')){ stop(); return; } const el=b.closest('[data-say]'); const h=el.querySelector('h1,h2,h3'); play([{el,btn:b,title:h?h.textContent:'Story',text:textOf(el)}]); },true);
+  return {play,stop,textOf};
+})();
 /* ===== STORIES ===== */
 (()=>{ const S=window.STORIES, g=document.getElementById('sGrid'); if(!S||!g) return; const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ACC={ot:'#0d9488',nt:'#0284c7',parable:'#2563eb',paul:'#4f46e5',john:'#7c3aed',islam:'#059669',rumi:'#d97706',stoic:'#0891b2',phil:'#9333ea',depth:'#be185d',build:'#ea580c'};
   const rumi=(window.RUMI?RUMI.stories:[]).map(x=>({c:'rumi',n:x.t,src:x.b,tr:'Masnavi · Rumi',s:x.s,l:x.w,b:x.me||null}));
   const ALL=S.items.concat(rumi);
-  const card=x=>`<article class="card sc" data-c="${x.c}" style="--acc:${ACC[x.c]||'#0d9488'}"><div class="top"><span class="src">${E(x.src)}</span><span class="tr">${E(x.tr)}</span></div><h3>${E(x.n)}</h3><p class="st">${E(x.s)}</p>${x.q?`<blockquote>“${E(x.q[0])}”<small>— ${E(x.q[1])}</small></blockquote>`:''}<div class="ls"><b>The lesson:</b> ${E(x.l)}</div>${x.b?`<p class="bd"><b>For the builder:</b> ${E(x.b)}</p>`:''}</article>`;
+  const card=x=>`<article class="card sc" data-c="${x.c}" data-say style="--acc:${ACC[x.c]||'#0d9488'}"><div class="top"><span class="src">${E(x.src)}</span><span style="display:flex;gap:8px;align-items:center"><span class="tr">${E(x.tr)}</span><button class="listen" aria-label="Listen to ${E(x.n)}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen</button></span></div><h3>${E(x.n)}</h3><p class="st">${E(x.s)}</p>${x.q?`<blockquote>“${E(x.q[0])}”<small>— ${E(x.q[1])}</small></blockquote>`:''}<div class="ls"><b>The lesson:</b> ${E(x.l)}</div>${x.b?`<p class="bd"><b>For the builder:</b> ${E(x.b)}</p>`:''}</article>`;
   const hay=ALL.map(x=>[x.n,x.src,x.tr,x.s,x.l,x.b||'',x.q?x.q[0]:''].join(' ').toLowerCase());
   let cat='all', q='', shown=24; const f=document.getElementById('sFilters'), inp=document.getElementById('sSearch'), cnt=document.getElementById('sCount');
   const cats=[['all','All']].concat(S.cats);
@@ -1536,6 +1603,8 @@ const cvItems=()=>cvset.map(([sl,t,d])=>[ 'CV · '+t, d, CVD+'isaac-zachary-cv-'
   }
   f.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); cat=b.dataset.k; shown=24; render(); });
   let t; inp.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(()=>{ q=inp.value.trim(); shown=q?999:24; render(); },120); });
+  document.getElementById('sListenAll').onclick=e=>{ const b=e.currentTarget; if(b.classList.contains('on')){ TTS.stop(); return; }
+    const cards=[...g.querySelectorAll('.sc')]; TTS.play(cards.map(el=>({el,btn:b,title:el.querySelector('h3').textContent,text:TTS.textOf(el)}))); };
   render();
   // Bible map
   const bm=document.getElementById('bMap'); if(bm&&window.BIBLE_MAP){ let last='', idx=0;
@@ -1558,7 +1627,7 @@ function renderArticle(slug){
   $('#artMount').innerHTML=`<header class="arthead"><div class="k"><span class="tag t">${esc(a.cat)}</span><span>${a.read} read</span><span>·</span><span>${a.year}</span><span class="aviews" hidden>· <b class="vn">–</b> views</span></div>
     <h1>${esc(a.title)}</h1><p class="lead">${esc(a.lead)}</p></header>
     <div class="byline" style="max-width:780px"><img src="assets/v2/life/headshot-sm.webp" alt="" onerror="this.src='assets/v2/brand/iz-glyph.webp'"><div class="who"><b>Isaac Zachary</b><small>Founder & lead engineer, MobKazi</small></div>
-      <button class="btn btn-g btn-sm" id="artShare"><svg class="i"><use href="#i-share"/></svg>Share</button><button class="btn btn-g btn-sm" id="artPrint">Print</button></div>
+      <button class="listen big" id="artListen" aria-label="Listen to this article"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen · ${a.read}</button><button class="btn btn-g btn-sm" id="artShare"><svg class="i"><use href="#i-share"/></svg>Share</button><button class="btn btn-g btn-sm" id="artPrint">Print</button></div>
     <div class="artgrid"><article class="doc" id="artDoc">${tmp.innerHTML}</article>
       <aside class="toc"><b>On this page</b>${heads.map(h=>`<a href="#article/${a.slug}" data-to="${h.id}">${esc(h.textContent)}</a>`).join('')}</aside></div>
     <nav class="artnav"><a class="card hov" href="#article/${prev.slug}"><small>← previous</small><b>${esc(prev.title)}</b></a><a class="card hov nx" href="#article/${next.slug}"><small>next →</small><b>${esc(next.title)}</b></a></nav>`;
@@ -1566,6 +1635,7 @@ function renderArticle(slug){
   $$('#artDoc pre .cp').forEach(b=>b.onclick=async()=>{ const code=b.parentElement.querySelector('code').innerText; try{ await navigator.clipboard.writeText(code); b.textContent='copied ✓'; }catch(e){ b.textContent='select & copy'; } setTimeout(()=>b.textContent='copy',1600); });
   $('#artShare').onclick=async()=>{ const url=location.href; try{ if(navigator.share){ await navigator.share({title:a.title,text:a.lead,url}); return; } }catch(e){ if(e.name==='AbortError') return; } try{ await navigator.clipboard.writeText(url); $('#artShare').lastChild.textContent='Link copied'; setTimeout(()=>$('#artShare').lastChild.textContent='Share',1800);}catch(e){} };
   $('#artPrint').onclick=()=>window.print();
+  $('#artListen').onclick=e=>{ const b=e.currentTarget; if(b.classList.contains('on')){ TTS.stop(); return; } TTS.play([{el:null,btn:b,title:a.title,text:a.title+'. '+a.lead+' '+TTS.textOf($('#artDoc'))}]); };
   if(window.articleViews) articleViews(a.slug);
   return a;
 }
@@ -1605,7 +1675,7 @@ function renderAcademy(cid, u){
   const isDone = done.includes(i), last = i===c.units.length-1;
   m.innerHTML = `<div class="player">${side}<div class="card lesson">
     <div class="k"><span>Unit ${i+1} of ${c.units.length}</span><span>·</span><span>${x.d}</span>${isDone?'<span style="color:var(--teal)">· completed ✓</span>':''}</div>
-    <h1>${esc(x.t)}</h1>
+    <h1>${esc(x.t)}</h1><button class="listen big" id="lessonListen" style="margin:-6px 0 18px" aria-label="Listen to this lesson"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Listen to this lesson</button>
     <div class="obj">${x.obj.map(o=>`<span>${esc(o)}</span>`).join('')}</div>
     <div class="doc">${x.body}</div>
     <div class="labcard"><h3>&gt; hands-on lab</h3><p>${esc(x.lab)}</p><label><input type="checkbox" id="labOk" ${isDone?'checked':''}> I completed the lab</label></div>
@@ -1613,6 +1683,8 @@ function renderAcademy(cid, u){
     <div class="lfoot">${i>0?`<a class="btn btn-g" href="#academy/${c.id}/${i}">← Unit ${i}</a>`:'<span></span>'}
       <div style="display:flex;gap:8px;flex-wrap:wrap">${c.book?`<a class="btn btn-g" href="${c.book}">Open the book</a>`:''}<button class="btn btn-p" id="markDone">${isDone?(last?'Finish':'Next unit →'):(last?'Complete course ✓':'Mark complete & continue →')}</button></div></div>
   </div></div>`;
+  $('#lessonListen').onclick=e=>{ const b=e.currentTarget; if(b.classList.contains('on')){ TTS.stop(); return; } const L=document.querySelector('#acMount .lesson');
+    const txt='Unit '+(i+1)+'. '+x.t+'. Objectives: '+x.obj.join('. ')+'. '+TTS.textOf(L.querySelector('.doc'))+' Hands-on lab: '+x.lab; TTS.play([{el:null,btn:b,title:x.t,text:txt}]); };
   let right=0;
   $$('#acMount .qq').forEach(qq=>qq.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||qq.dataset.ans) return; const q=x.q[+qq.dataset.q], ok=+b.dataset.o===q[2];
     qq.dataset.ans=1; b.classList.add(ok?'right':'wrong'); if(!ok) qq.querySelectorAll('button')[q[2]].classList.add('right'); if(ok) right++;
