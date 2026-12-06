@@ -18,6 +18,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/v2/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/v2/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -518,6 +519,10 @@ footer .visits{display:inline;font-size:inherit;margin:0}footer .visits[hidden]{
 .artip{padding:12px 16px;border-radius:12px;background:var(--amber-soft);font-size:15px!important;line-height:1.6}.artip b{color:var(--amber)}
 #sayHint{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;max-width:min(520px,92vw);background:var(--text);color:var(--bg);padding:12px 40px 12px 16px;border-radius:14px;font-size:14px;line-height:1.5;transition:all .25s}
 #sayHint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}#sayHint button{position:absolute;right:10px;top:10px;background:none;border:0;color:inherit;cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.offbtn.ok{color:var(--teal-2)}.offbtn[disabled]{opacity:.7;cursor:progress}
+#offPill{position:fixed;top:12px;left:50%;transform:translate(-50%,-60px);z-index:95;background:#b45309;color:#fff;font:500 13px/1 var(--mono);padding:9px 14px;border-radius:99px;transition:transform .3s;box-shadow:0 8px 24px -10px #0006}
+#offPill.show{transform:translate(-50%,0)}
 .sc .bd{font-size:14.5px;color:var(--muted);line-height:1.55}.sc .bd b{color:var(--text)}
 .sc[hidden]{display:none}
 .scard-rumi{background:linear-gradient(135deg,var(--teal-soft),var(--amber-soft))}
@@ -872,6 +877,7 @@ footer a:hover{color:var(--teal)}
       <button class="ibtn sq theme" data-theme-toggle aria-label="Toggle dark mode"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
     </div>
     <a class="ibtn" href="pdf/Isaac_Zachary_CV.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-down"/></svg>Download CV</a>
+    <button class="ibtn offbtn" data-off="site"><svg class="i"><use href="#i-down"/></svg><span>Save site offline</span></button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -1196,7 +1202,7 @@ footer a:hover{color:var(--teal)}
     <div class="l">
       <span class="eyebrow">Isaac's Academy · curriculum hub</span>
       <h2>Learn practical tech the way it's used on the job.</h2>
-      <p>Free, self-paced tracks with lessons, hands-on labs and quick checks. Your progress is saved in your browser.</p>
+      <p>Free, self-paced tracks with lessons, hands-on labs and quick checks. Your progress is saved in your browser, and every course works <b>offline</b>: save it once, then learn with no data.</p>
       <div class="tags" style="margin:18px 0 22px"><span class="tag">Core Foundations</span><span class="tag">Advanced Ops</span><span class="tag">AI Engineering · beta</span><span class="tag">Technical Leadership</span></div>
       <a class="btn btn-p" href="#academy/computer-packages">Start the free track →</a><a class="btn" href="#academy/coffee-kiosk" style="margin-left:8px;background:rgba(255,255,255,.08);color:#e6edf3;border:1px solid rgba(255,255,255,.18)">M-PESA workshop</a>
     </div>
@@ -1345,7 +1351,7 @@ footer a:hover{color:var(--teal)}
 </section>
 
   <footer>
-    <span>© <span id="yr"></span> Isaac Zachary · designed, built & deployed by the same guy<span class="visits" hidden> · <b>–</b> visits</span></span>
+    <span>© <span id="yr"></span> Isaac Zachary · designed, built & deployed by the same guy<span class="visits" hidden> · <b>–</b> visits</span> · <button class="linkbtn offbtn" data-off="site"><span>save site offline</span></button></span>
     <span><a href="https://mobkazi.com" target="_blank" rel="noopener">MobKazi</a>: making it our business to simplify yours · <a href="https://github.com/IsaacZachary/portfolio" target="_blank" rel="noopener">source</a> · press <kbd>/</kbd> for terminal</span>
   </footer>
 </div>
@@ -1727,7 +1733,7 @@ function renderAcademy(cid, u){
     const next = c.units.findIndex((_,i)=>!done.includes(i));
     m.innerHTML = `<div class="chero"><div><span class="eyebrow">${c.tag} · ${c.level}</span><h1 style="font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin-top:10px">${esc(c.title)}</h1><p class="sub" style="max-width:720px">${esc(c.blurb)}</p>
       <div class="stat"><span><b>${c.units.length}</b> units</span><span><b>${c.hours}</b> hours</span><span><b>${done.length}</b> completed</span>${c.book?'<span><b>85</b>-page book</span>':''}</div></div>
-      <div class="cta" style="margin:0">${c.book?`<a class="btn btn-g" href="${c.book}">Read the book</a>`:''}<a class="btn btn-p" href="#academy/${c.id}/${next<0?1:next+1}">${next<0?'Review course':done.length?'Continue unit '+(next+1):'Start unit 1'} →</a></div></div>
+      <div class="cta" style="margin:0"><button class="btn btn-g offbtn" data-off="${c.id}"><svg class="i"><use href="#i-down"/></svg><span>Save course offline</span></button>${c.book?`<a class="btn btn-g" href="${c.book}">Read the book</a>`:''}<a class="btn btn-p" href="#academy/${c.id}/${next<0?1:next+1}">${next<0?'Review course':done.length?'Continue unit '+(next+1):'Start unit 1'} →</a></div></div>
       <div class="cprog" style="margin-top:22px"><i style="width:${p}%"></i></div>
       <div class="ulist">${c.units.map((x,i)=>`<a class="card hov urow ${done.includes(i)?'done':''}" href="#academy/${c.id}/${i+1}"><span class="n">${done.includes(i)?'✓':i+1}</span><div><b>${esc(x.t)}</b><small>${x.d} · ${x.obj.length} objectives${x.q?' · quick check':''}</small></div><span style="color:var(--dim)">→</span></a>`).join('')}</div>`;
     return c.title;
@@ -2026,6 +2032,27 @@ function route(){
   if(h==='home') startPipe();
 }
 addEventListener('hashchange', route); route();
+/* ===== OFFLINE (service worker) ===== */
+(()=>{ const sup='serviceWorker' in navigator; const KEY='iz-offline';
+  const saved=()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } };
+  const paint=()=>{ const s=saved(); document.querySelectorAll('.offbtn').forEach(b=>{ if(b.disabled) return; const id=b.dataset.off, t=b.querySelector('span'); const ok=s[id]||(id!=='site'&&s.site);
+    b.classList.toggle('ok',!!ok); t.textContent=ok?(id==='site'?'Saved offline ✓':'Saved offline ✓ · update'):(id==='site'?(b.classList.contains('linkbtn')?'save site offline':'Save site offline'):'Save course offline'); }); };
+  window.paintOffline=paint;
+  if(!sup){ document.querySelectorAll('.offbtn').forEach(b=>b.hidden=true); return; }
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{ const d=e.data||{}; const bs=[...document.querySelectorAll(`.offbtn[data-off="${d.id}"]`)];
+    if(d.type==='progress') bs.forEach(b=>b.querySelector('span').textContent=`Saving… ${Math.round(d.done/d.total*100)}%`);
+    if(d.type==='saved'){ bs.forEach(b=>b.disabled=false); if(d.ok||d.failed<5){ const s=saved(); s[d.id]=Date.now(); localStorage.setItem(KEY,JSON.stringify(s)); paint(); }
+      else bs.forEach(b=>b.querySelector('span').textContent='Couldn’t save, try again'); } });
+  document.addEventListener('click',async e=>{ const b=e.target.closest('.offbtn'); if(!b||b.disabled) return; e.preventDefault();
+    if(!navigator.onLine){ b.querySelector('span').textContent='Connect to the internet first'; return; }
+    const id=b.dataset.off; if(id==='site'&&!saved().site&&!confirm('Save the whole site (about 45 MB, without videos) so it opens with no internet? Wi-Fi recommended.')) return;
+    document.querySelectorAll(`.offbtn[data-off="${id}"]`).forEach(x=>{ x.disabled=true; x.querySelector('span').textContent='Saving…'; });
+    const reg=await navigator.serviceWorker.ready; reg.active.postMessage(id==='site'?{type:'save-site'}:{type:'save-course',id}); });
+  const pill=document.createElement('div'); pill.id='offPill'; pill.textContent='● Offline: showing saved pages'; document.body.appendChild(pill);
+  const net=()=>pill.classList.toggle('show',!navigator.onLine); addEventListener('online',net); addEventListener('offline',net); net();
+  paint(); addEventListener('hashchange',()=>setTimeout(paint,50));
+})();
 $('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
 $('#scrim').onclick = () => document.body.classList.remove('nav-open');
 
