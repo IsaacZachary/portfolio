@@ -51,6 +51,9 @@ Stories, Rumi tales, articles and Academy lessons have a **Listen** button that 
 
 ## Stories & Wisdom
 
+**Full-story reader** (`#story/<slug>`): long-form retellings live in `assets/v2/stories-full*.js` as `window.FULL[title] = [paragraphs]`. Any card whose title has a FULL entry gets a "Read the full story" button, appears under the 📖 Full stories filter, and opens in a book-style reader with Listen, Share and previous/next. Add a story by adding its title key to one of those files.
+
+
 A searchable library at `#stories` with 190+ stories retold in plain English, each with its lesson and a "for the builder" takeaway, filterable by Old Testament, Gospels & Acts, Parables of Jesus, Paul's letters, Letters & Revelation, Islamic tradition, Rumi & the Masnavi, Stoics, Philosophers, Existentialists & depth psychology (Jung, Nietzsche, Camus, Kierkegaard, Dostoevsky, Frankl…) and Builders & leaders (Tesla, Obama, Mandela, Wangari Maathai…). It also has a 66-book "whole Bible at a glance" map that links each book to its stories. Quotes come only from public-domain texts. Content lives in `assets/v2/content-stories.js` and `assets/v2/content-rumi.js`.
 
 ## Rumi
