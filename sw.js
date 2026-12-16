@@ -1,5 +1,5 @@
 /* izach.tech service worker: offline courses, stories and the site shell. Bump VERSION on deploys that change cached files. */
-const VERSION = 'iz-2026-12-06c';
+const VERSION = 'iz-2026-12-16a';
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest', '/favicon.ico',
   '/assets/v2/content-articles.js', '/assets/v2/content-academy.js', '/assets/v2/content-academy-arabic.js',
